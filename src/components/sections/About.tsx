@@ -2,22 +2,15 @@ import { brochurePdf, project } from '@/lib/content'
 import { outline, section, wrap } from '@/lib/styles'
 import { Heading } from '@/components/ui/Heading'
 import { Icon } from '@/components/ui/Icon'
+import { VideoEmbed } from '@/components/ui/VideoEmbed'
 
 export function About() {
   return (
     <section id="about" className={`${section} !pt-14 md:!pt-18`}>
       <div className={`${wrap} grid items-center gap-10 md:grid-cols-2 lg:gap-20`}>
-        <figure className="relative mr-3 mb-3 aspect-[1.36]">
+        <figure className="relative mr-3 mb-3 aspect-video">
           <div className="absolute inset-0 translate-x-3 translate-y-3 border border-[#b19661]" aria-hidden="true" />
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${project.videoId}`}
-            title={`${project.name} project video`}
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-            loading="lazy"
-            className="relative h-full w-full rounded-sm border-0 bg-forest"
-          />
+          <VideoEmbed videoId={project.videoId} title={`${project.name} project video`} poster="/images/video-poster.webp" className="relative block h-full w-full rounded-sm" />
         </figure>
         <div>
           <Heading tag="The Project" title={<>A Well-Planned Community in a <em className="font-normal">Promising Location</em></>} />
