@@ -15,7 +15,7 @@ export function Amenities() {
         <Heading tag="Amenities & Infrastructure" title="Designed Layout Amenities" detail="Built with the approvals, safeguards and utility infrastructure a growing family needs." center />
         <div id="amenity-grid" className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {amenities.slice(0, open ? amenities.length : 3).map(([title, detail, image, icon]) => (
-            <article key={title} className="overflow-hidden rounded-sm border border-line bg-ivory">
+            <article key={title} className="overflow-hidden rounded-sm border border-line bg-ivory sm:max-lg:last:odd:col-span-2">
               <Photo
                 name={image}
                 alt={image.startsWith('jmc-') ? `${title} at JMC Srinivasa Garden` : `Illustrative image for ${title.toLowerCase()}`}

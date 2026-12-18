@@ -7,7 +7,7 @@ import { ActionButton } from '@/components/site/actions'
 export function Footer({ year }: { year: number }) {
   return (
     <footer className="bg-[#102820] pb-22 pt-12 text-white sm:pb-6">
-      <div className={`${wrap} grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_.8fr_1fr_.8fr]`}>
+      <div className={`${wrap} grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.1fr_.7fr_1.25fr_.8fr]`}>
         <div>
           <Brand dark />
           <p className="mt-4 max-w-xs text-sm leading-6 text-[#dae4db]">A RERA & municipal approved premium plotted venture in Chittoor, Andhra Pradesh, by {project.developer}.</p>
@@ -28,7 +28,7 @@ export function Footer({ year }: { year: number }) {
             <span className="block">{project.address}</span>
             {/* Full-height tap areas so the number and email are easy to tap on phones. */}
             {project.phone ? <a href={`tel:${project.phone}`} className="flex min-h-11 items-center hover:text-gold">{project.phoneDisplay}</a> : <span className="block">{project.phoneDisplay} (placeholder)</span>}
-            {project.email ? <a href={`mailto:${project.email}`} className="flex min-h-11 items-center break-all hover:text-gold">{project.emailDisplay}</a> : <span className="block">{project.emailDisplay} (sample)</span>}
+            {project.email ? <a href={`mailto:${project.email}`} className="flex min-h-11 items-center wrap-anywhere hover:text-gold">{project.emailDisplay}</a> : <span className="block">{project.emailDisplay} (sample)</span>}
           </address>
           <ActionButton
             href={project.directions}
@@ -59,7 +59,8 @@ export function Footer({ year }: { year: number }) {
 
       <div className={`${wrap} mt-8 flex flex-wrap items-center justify-between gap-x-6 border-t border-white/20 pt-3 text-sm text-[#dae4db]`}>
         <p>© {year} {project.name} · {project.developer}</p>
-        <div className="flex flex-wrap gap-x-4">
+        {/* Right padding keeps the links clear of the floating WhatsApp button. */}
+        <div className="flex flex-wrap gap-x-4 sm:pr-16">
           <a href={`${project.website}/privacy-policy`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-gold">
             Privacy Policy
           </a>

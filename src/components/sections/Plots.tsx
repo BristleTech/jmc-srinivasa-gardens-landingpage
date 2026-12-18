@@ -12,18 +12,18 @@ export function Plots() {
         <Heading tag="Our Layouts" title="Explore More Plotted Layouts" detail="Discover our other plotted layouts. Open a site to see its plots, amenities and location." center />
         <div className="mt-9 grid gap-4 md:grid-cols-3">
           {layouts.map(l => (
-            <article key={l.code} className="overflow-hidden rounded-sm border border-line bg-paper">
+            <article key={l.code} className="flex flex-col overflow-hidden rounded-sm border border-line bg-paper">
               <div className="relative h-[155px]">
                 <Image src={l.image} alt={l.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                 <span className="absolute left-3 top-3 rounded-sm bg-white px-2 py-1 text-xs font-bold text-forest">Layout {l.code}</span>
               </div>
-              <div className="p-5">
-                <h3 className="font-display text-2xl">{l.name}</h3>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="mb-5 font-display text-2xl">{l.name}</h3>
                 <ActionButton
                   href={l.url}
                   fallbackTitle={l.name}
                   fallbackDetail={`The ${l.name} website is under development. Please check back soon.`}
-                  className={`${outline} mt-5 w-full`}
+                  className={`${outline} mt-auto w-full`}
                 >
                   Open Site <Icon name="up" size={16} />
                 </ActionButton>
